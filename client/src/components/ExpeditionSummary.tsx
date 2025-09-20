@@ -1,4 +1,4 @@
-﻿import type { ExpeditionResult } from "../types";
+import type { ExpeditionResult } from "../types";
 
 interface Props {
   expedition: ExpeditionResult | null;
@@ -8,55 +8,50 @@ interface Props {
 
 export function ExpeditionSummary({ expedition, running, onRun }: Props) {
   return (
-    <section className="panel">
-      <header className="panel-header expedition-header">
-        <h2>Expedition</h2>
+    <section className="page-section adventure-section">
+      <header className="section-header">
+        <div>
+          <h2>Macera Defteri</h2>
+          <p className="section-subtitle">Vahşi diyarlarda ganimet ara.</p>
+        </div>
         <button type="button" onClick={onRun} disabled={running}>
-          {running ? "Simulating..." : "Start Expedition"}
+          {running ? "Keşif sürüyor..." : "Macera Başlat"}
         </button>
       </header>
-      <div className="panel-body expedition-body">
-        {expedition ? (
-          <>
-            <div className="exp-path">
-              {expedition.path.map((point, idx) => (
-                <span key={point}>
-                  {point}
-                  {idx !== expedition.path.length - 1 && <span className="exp-sep">→</span>}
-                </span>
-              ))}
-            </div>
-            <div className="exp-rewards">
-              <div>
-                <dt>Gold</dt>
-                <dd>{expedition.rewards.gold}</dd>
-              </div>
-              <div>
-                <dt>Shards</dt>
-                <dd>{expedition.rewards.shards}</dd>
-              </div>
+      {expedition ? (
+        <div className="expedition-report">
+          <div className="expedition-route">
+            {expedition.path.map((point, idx) => (
+              <span key={point}>
+                {point}
+                {idx !== expedition.path.length - 1 && <span className="route-sep">➤</span>}
+              </span>
+            ))}
+          </div>
+          <div className="expedition-rewards">
+            <h3>Ganimet</h3>
+            <ul>
+              <li>Altın: {expedition.rewards.gold}</li>
+              <li>Parşömen: {expedition.rewards.shards}</li>
               {expedition.rewards.artifactBlueprint && (
-                <div>
-                  <dt>Blueprint</dt>
-                  <dd>{expedition.rewards.artifactBlueprint}</dd>
-                </div>
+                <li>Plan: {expedition.rewards.artifactBlueprint}</li>
               )}
-            </div>
-            <div className="exp-encounters">
-              <h3>Encounters</h3>
-              <ul>
-                {expedition.encounterLog.map((battle) => (
-                  <li key={battle.seed}>
-                    {battle.hero.name} vs {battle.enemy.name} — {battle.outcome}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </>
-        ) : (
-          <p className="placeholder">Launch an expedition to explore the frontier.</p>
-        )}
-      </div>
+            </ul>
+          </div>
+          <div className="expedition-encounters">
+            <h3>Çatışmalar</h3>
+            <ul>
+              {expedition.encounterLog.map((battle) => (
+                <li key={battle.seed}>
+                  {battle.hero.name} vs {battle.enemy.name} — {battle.outcome}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : (
+        <p className="section-placeholder">Efsanevi bir maceraya atıl ve yol hikâyeni burada takip et.</p>
+      )}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-﻿import type { TavernJob } from "../types";
+import type { TavernJob } from "../types";
 
 interface Props {
   jobs: TavernJob[];
@@ -8,33 +8,34 @@ interface Props {
 
 export function TavernBoard({ jobs, accepting, onAccept }: Props) {
   return (
-    <section className="panel">
-      <header className="panel-header">
-        <h2>Tavern Contracts</h2>
+    <section className="page-section work-board">
+      <header className="section-header">
+        <h2>Çalışma Görevleri</h2>
       </header>
-      <div className="panel-body tavern-body">
+      <div className="job-list">
         {jobs.map((job) => (
-          <article key={job.id} className="job-card">
+          <article key={job.id} className={`job-entry difficulty-${job.difficulty.toLowerCase()}`}>
             <header>
               <h3>{job.name}</h3>
-              <span className={`badge diff-${job.difficulty}`}>{job.difficulty}</span>
+              <span className="job-difficulty">{job.difficulty}</span>
             </header>
             <p>{job.description}</p>
             <dl>
               <div>
-                <dt>Duration</dt>
-                <dd>{job.durationMinutes} min</dd>
+                <dt>Süre</dt>
+                <dd>{job.durationMinutes} dk</dd>
               </div>
               <div>
-                <dt>Reward</dt>
-                <dd>{job.rewardGold} gold / {job.rewardXp} xp</dd>
+                <dt>Ücret</dt>
+                <dd>{job.rewardGold} altın / {job.rewardXp} tecrübe</dd>
               </div>
             </dl>
             <button type="button" disabled={accepting} onClick={() => onAccept(job.id)}>
-              {accepting ? "Resolving..." : "Take Job"}
+              {accepting ? "Anlaşma yapılıyor..." : "Görevi Al"}
             </button>
           </article>
         ))}
+        {jobs.length === 0 && <p className="section-placeholder">Tavernada uygun iş yok. Daha sonra tekrar uğra.</p>}
       </div>
     </section>
   );
